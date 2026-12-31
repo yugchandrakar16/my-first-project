@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student feedback | BioStudy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f3;color:#153c33;font:16px/1.55 system-ui}main{max-width:670px;margin:25px auto;padding:16px}form{padding:clamp(15px,4vw,32px);border:1px solid #c6dfd6;background:white;border-radius:20px}label,legend{display:block;font-weight:650;margin-top:18px}select,button,textarea{width:100%;font:inherit;border-radius:9px;border:1px solid #9bb7af;padding:11px;color:inherit;background:white;margin-top:6px}button{font-weight:650;background:#09664f;color:white;cursor:pointer}h1{line-height:1.2}a{color:#036047;font-weight:bold}#output{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #0b735b;padding-left:15px}summary{cursor:pointer}details{margin:20px 0}small{display:block;margin:12px 0}#status{font-weight:bold}fieldset{padding:0;border:none;margin:20px 0}fieldset label{display:inline-block;margin:4px 5px 0 0;background:#e6f5ee;padding:10px 7px;border-radius:8px}input{accent-color:#07604a}
+</style><main><a href="index.html">← BioStudy home</a>
+<h1>How was your study session?</h1>
+<form id="survey">
+<p>Tell us what helped or what got in the way. Leave out names, contact details and roll numbers.</p>
+<label for="area">What did you try?</label><select id="area"><option>Overall website</option><option>Notes and diagrams</option><option>Hinglish videos</option><option>MCQ tests</option><option>PDF downloads</option><option>Past papers</option></select>
+<fieldset><legend>How helpful was it?</legend><small>1 = confusing · 5 = very helpful</small>
+<label><input name="score" value="1" type="radio" required>1</label><label><input name="score" value="2" type="radio">2</label><label><input name="score" value="3" type="radio">3</label><label><input name="score" value="4" type="radio">4</label><label><input name="score" value="5" type="radio">5</label></fieldset>
+<label for="comment">What should we keep or change?</label><textarea id="comment" maxlength="450" required rows="4" placeholder="Mention a topic or describe what happened."></textarea>
+<small>This preview stays on your device. Nothing is sent automatically.</small>
+<button type="submit">Preview my feedback</button>
+<section hidden id="review"><h2>Ready to share</h2><p id="output"></p>
+<p>Send it to the person who shared BioStudy with you. Choose them in the share menu, or copy the text into your chat.</p>
+<button id="send" type="button">Share from device</button><button id="copy" type="button">Copy feedback</button>
+<p id="status" role="status"></p>
+<details><summary>Post publicly on GitHub</summary><p>Requires a GitHub account. Your username and feedback will be public if you submit the issue. Review the draft on GitHub before posting.</p><a id="public" rel="noreferrer" target="_blank">Review public issue draft ↗</a></details></section>
+</form></main>
+<script>
+const el=id=>document.getElementById(id), form=el('survey');
+form.oninput=()=>{el('review').hidden=true;el('comment').setCustomValidity('')};
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(!el('comment').value.trim()){el('comment').setCustomValidity('Please enter a comment.');form.reportValidity();return}
+ const area=el('area').value;
+ const message='BioStudy • '+area+'\nRating '+form.elements.score.value+'/5\n'+el('comment').value.trim();
+ el('output').textContent=message;el('review').hidden=false;el('status').textContent='';
+ el('send').hidden=!navigator.share;
+ el('public').href='https://github.com/yugchandrakar16/my-first-project/issues/new?'+new URLSearchParams({title:'Student feedback • '+area,body:message});
+ el('review').scrollIntoView({block:'nearest'});
+};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('output').textContent);el('status').textContent='Copied. Paste it into your chat to send.'}catch{const range=document.createRange();range.selectNodeContents(el('output'));getSelection().removeAllRanges();getSelection().addRange(range);el('status').textContent='Use Copy on the selected text.'}};
+el('send').onclick=async()=>{try{await navigator.share({text:el('output').textContent})}catch{el('status').textContent='Sharing closed. You can still copy the text.'}};
+</script></html>
