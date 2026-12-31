@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioStudy • Hinglish mini lectures</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef6f2;color:#183c32;font:16px/1.5 system-ui}main{width:min(1140px,95%);margin:auto;padding:20px 0}header,nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin:0 6px 22px}a{color:#07624c;text-underline-offset:4px;font-weight:650}header a{text-decoration:none;font-size:21px}h1{font-size:clamp(24px,4vw,37px);line-height:1.12;margin:8px 0 15px}h2{margin:0 0 10px}article,aside{background:white;border-radius:19px;padding:20px;border:1px solid #d0e4dc}section{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);align-items:start;gap:18px}video{display:block;width:100%;aspect-ratio:16/9;background:#112542;border-radius:12px}small{font-size:14px;color:#386357;font-weight:650}nav{margin:15px 0 5px}button,select{font:inherit;color:inherit;border:1px solid #c8ded4;padding:10px 13px;cursor:pointer;background:#fff;border-radius:10px;max-width:100%}button:disabled{opacity:.45}#next,[aria-current=true]{background:#08634c;color:white}summary{cursor:pointer;font-weight:650;padding:12px 0}#list{max-height:62vh;overflow:auto}#list button{width:100%;text-align:left;display:flex;gap:10px;border:0;margin-bottom:4px;line-height:1.3}#list span{margin-left:auto;font-size:14px}input{width:100%;font:inherit;border:1px solid #bccfc7;border-radius:10px;padding:11px;margin-bottom:10px}h3{font-size:15px;margin:12px 0 5px;color:#426d61}#links{border-top:1px solid #d0e4dc;padding-top:15px}
+@media(max-width:800px){section{display:block}article,aside{padding:13px;margin-bottom:12px}nav{gap:8px}#list{max-height:none}header{margin-bottom:10px}video{width:calc(100% + 26px);margin-left:-13px;border-radius:0}button,select{padding:10px}main{padding-top:10px}}
+</style>
+<main><header><a href="index.html">🧬 BioStudy</a><a style="font-size:16px" href="#playlist">All 20 lessons ↓</a></header>
+<section><article><small id="unit"></small><h1 id="title"></h1>
+<video playsinline controls preload="metadata" aria-label="Animated Hinglish lesson"></video>
+<nav><button id="prev">‹ Back</button><button id="next">Next lesson ›</button><select id="speed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></nav>
+<p id="status" aria-live="polite"></p><small>26 seconds · AI voice in Hinglish · On-screen captions</small>
+<details><summary>Read the explanation</summary><div id="copy"></div></details>
+<nav id="links"><a id="notes">Unit answers</a><a id="test">Take unit quiz</a><a id="mp4" download>Save MP4</a></nav></article>
+<aside id="playlist"><h2>Mini lectures</h2><input type="search" placeholder="Search topics or captions" aria-label="Search lessons"><div id="list"></div></aside></section></main>
+<script>
+const titles=["Karyotyping","Chromosomal abnormalities","Gene structure","Mutation and repair","Mendelian inheritance","Gene interaction","Linkage and crossing over","Pedigree and cytoplasmic inheritance","Microscopy","pH meter","Spectroscopy","Centrifugation","Electrophoresis","Chromatography","Biosensors","Radioisotopes and DNA fingerprinting","Wastewater treatment","Biodegradation","Bioremediation","Xenobiotics"], captions=[["Class photo mein saare chromosomes mix ho gaye!","Size aur centromere position se pairs banao.","Pair 21 dekho. Do ki jagah teen copies hain.","Extra copy ka naam? Trisomy 21!"],["Train ka ek dabba gayab? Ye hai deletion.","B do baar aa gaya, yaani duplication.","B aur C ka order ulta hua. Ye hai inversion.","Doosre non-homologous chromosome par tukda gaya? Translocation!"],["Gene ko ek unedited video samjho.","Pehle RNA mein exons aur introns dono hain.","Splicing mein introns hat jaate hain aur exons judte hain.","Final cut mein kya bacha? Jude hue exons!"],["DNA copy karte waqt galti ho sakti hai.","A ke saamne T ki jagah C? Ye mismatch hai.","Repair system galat hissa hata kar sahi sequence bhar sakta hai.","Permanent sequence change ko kya kehte hain? Mutation!"],["Do lambe plants se chhota plant kaise aaya?","Dono parents mein ek dominant aur ek recessive allele hai.","Har parent se ek allele aata hai. Sirf tt chhota hai.","Har baar short plant ka chance? 1/4 yaani 25%!"],["Laal aur safed phool se pink phool kaise bana?","Incomplete dominance mein beech ka rang dikhta hai.","AB blood group mein A aur B dono antigens dikhte hain.","Dono saath express hon toh? Codominance!"],["Paas ke genes aksar saath travel karte hain.","Ise linkage kehte hain. Meiosis mein twist aa sakta hai.","Homologous pair ki non-sister chromatids hisse exchange kar sakti hain.","Crossing over ka fayda? Alleles ke naye combinations!"],["Family tree ko genetics mein pedigree kehte hain.","Square male, circle female. Bhara symbol affected member hai.","Humans mein mitochondrial DNA aam taur par maa se milta hai.","Kya bete ko bhi? Haan, bete aur beti dono ko!"],["Microscope mein zoom ke alawa kya zaroori hai?","Do paas ke dots alag dikhna hi resolution hai.","Live transparent cells ke liye phase contrast, tags ke liye fluorescence.","Surface ke liye SEM. Andar ka thin section? TEM!"],["Nimbu aur paani ki acidity kaise compare karein?","Hydrogen ion activity se glass electrode ka voltage badalta hai.","Reference aur calibration ki madad se pH reading milti hai.","pH 7 se 6 hua. Hydrogen ion activity? Dus guna!"],["Kis solution mein zyada dye hai? Light se pata lagao.","Detector sample se nikli light measure karta hai.","Baaki conditions same hon toh kam light ka matlab zyada absorbance.","Linear range mein concentration double? Absorbance bhi double!"],["Tube itni tezi se kyun ghoomti hai? Separation ke liye!","Liquid se dense particles axis se door jaate hain.","Neeche jama particles ko pellet kehte hain.","Upar bache liquid ka naam? Supernatant!"],["DNA ki race ka track hai agarose gel!","Phosphate groups ki wajah se DNA negative hai.","Fragments gel ki jaali se positive electrode ki taraf jaate hain.","Kaun aage nikla? Chhote linear DNA fragments!"],["Ink ke ek dot se itne colours kaise nikle?","Mobile phase aage badhti hai. Stationary phase wahin rehti hai.","Jo colour zyada der ruka, woh kam door gaya.","Spot 3 cm aur solvent 6 cm chala. Rf kitna? 0.5!"],["Glucose meter ki strip mein kya hota hai?","Enzyme glucose se react karta hai. Ye hai recognition.","Electrode chemical change ko electrical signal mein badalta hai.","Signal banane wale hisse ka naam? Transducer!"],["DNA fingerprint mein ungli ka nishaan nahi hota!","Kuch DNA regions mein repeats ki ginti alag hoti hai.","Radioactive probe se autoradiograph par dark bands dikhte the.","Aaj fluorescent labels bhi hain. Ek band se pehchaan pakki? Nahi!"],["Paani ki safai mein microbes kya karte hain?","Screen kachra rokti hai. Bhaari particles neeche baithte hain.","Aeration tank mein microbes dissolved organic waste use karte hain.","Sludge wapas kyun? Active microbes banaye rakhne ke liye!"],["Compost mein kele ka chhilka kahan gaya?","Microbial enzymes bade molecules ko chhota karte hain.","Oxygen ke saath poore breakdown se carbon dioxide aur paani bante hain.","Bina oxygen bhi? Haan, kabhi methane bhi banti hai!"],["Mitti mein oil gir gaya. Ab safai kaun karega?","Microbes se biological safai ko bioremediation kehte hain.","Wahin treatment ho toh in situ. Nikaal kar karein toh ex situ.","Plants madad karein toh? Phytoremediation!"],["Body ke liye foreign chemical ko xenobiotic kehte hain.","Phase I mein functional group expose ho sakta hai.","Phase II mein group judne se solubility aksar badhti hai.","Kya toxicity hamesha ghategi? Nahi, reactivity badh bhi sakti hai!"]], units=["Chromosome and Gene","Classical Genetics","Instrumentation 1","Instrumentation 2","Environmental I — Treatment","Environmental II — Degradation","Environmental III — Remediation","Environmental IV — Contamination"];
+const get=id=>document.getElementById(id),video=document.querySelector("video"),search=document.querySelector("input");
+const group=i=>i<16?Math.floor(i/4):i-12;
+let active=0;
+function list(){
+ let q=search.value.toLowerCase().trim(),last=-1;
+ get("list").replaceChildren();
+ titles.forEach((s,i)=>{
+ let u=group(i);
+ if(![s,units[u],...captions[i]].join(" ").toLowerCase().includes(q))return;
+ if(u!==last){let h=document.createElement("h3");h.textContent=units[u];get("list").append(h);last=u}
+ let b=document.createElement("button");b.innerHTML=String(i+1).padStart(2,"0")+"  "+s+"<span>0:26</span>";b.setAttribute("aria-current",i===active);
+ b.onclick=()=>openLesson(i,true);get("list").append(b)
+ });
+ if(!get("list").children.length)get("list").textContent="No matches. Try DNA or pH."
+}
+function openLesson(i,play){
+ if(!Number.isInteger(i)||i<0||i>=20)i=0;
+ active=i;const u=group(i),path="lectures/v"+(i+1)+".mp4";
+ get("title").textContent=titles[i];get("unit").textContent=units[u]+"  ·  "+(i+1)+" / 20";
+ get("prev").disabled=i===0;get("next").disabled=i===19;
+ get("notes").href="library.html?unit="+(u+1);get("test").href="exam.html?unit="+(u+1)+"#quiz";
+ get("mp4").href=path;get("status").textContent="";
+ get("copy").innerHTML=captions[i].map(s=>"<p>"+s+"</p>").join("");
+ video.src=path;video.defaultPlaybackRate=Number(get("speed").value);video.playbackRate=video.defaultPlaybackRate;
+ list();history.replaceState(null,"","?topic="+(i+1));
+ const current=document.querySelector('[aria-current=true]');
+ if(current)get("list").scrollTop=current.offsetTop-get("list").offsetTop-45;
+ if(play){window.scrollTo(0,0);video.play().catch(()=>get("status").textContent="Tap play to start.")}
+}
+video.onerror=()=>get("status").textContent="Video unavailable. Try the MP4 link or read the explanation below.";
+get("speed").onchange=e=>video.playbackRate=Number(e.target.value);
+get("next").onclick=()=>openLesson(active+1,true);get("prev").onclick=()=>openLesson(active-1,true);
+search.oninput=list;openLesson(Number(new URLSearchParams(location.search).get("topic"))-1,false);
+</script></html>
